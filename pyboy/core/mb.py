@@ -114,16 +114,16 @@ class Motherboard:
             opcode = self.bootrom.bootrom[addr]
             self.bootrom.bootrom[addr] = OPCODE_BRK
         elif addr < 0x4000:
-            if self.cartridge.external_rom_count < bank:
+            if self.cartridge.external_rom_count <= bank:
                 raise PyBoyOutOfBoundsException(
-                    f"ROM bank out of bounds. Asked for {bank}, max is {self.cartridge.external_rom_count}"
+                    f"ROM bank out of bounds. Asked for {bank}, max is {self.cartridge.external_rom_count - 1}"
                 )
             opcode = self.cartridge.rombanks[bank, addr]
             self.cartridge.rombanks[bank, addr] = OPCODE_BRK
         elif 0x4000 <= addr < 0x8000:
-            if self.cartridge.external_rom_count < bank:
+            if self.cartridge.external_rom_count <= bank:
                 raise PyBoyOutOfBoundsException(
-                    f"ROM bank out of bounds. Asked for {bank}, max is {self.cartridge.external_rom_count}"
+                    f"ROM bank out of bounds. Asked for {bank}, max is {self.cartridge.external_rom_count - 1}"
                 )
             opcode = self.cartridge.rombanks[bank, addr - 0x4000]
             self.cartridge.rombanks[bank, addr - 0x4000] = OPCODE_BRK
@@ -135,9 +135,9 @@ class Motherboard:
                 opcode = self.lcd.VRAM1[addr - 0x8000]
                 self.lcd.VRAM1[addr - 0x8000] = OPCODE_BRK
         elif 0xA000 <= addr < 0xC000:
-            if self.cartridge.external_ram_count < bank:
+            if self.cartridge.external_ram_count <= bank:
                 raise PyBoyOutOfBoundsException(
-                    f"RAM bank out of bounds. Asked for {bank}, max is {self.cartridge.external_ram_count}"
+                    f"RAM bank out of bounds. Asked for {bank}, max is {self.cartridge.external_ram_count - 1}"
                 )
             opcode = self.cartridge.rambanks[bank, addr - 0xA000]
             self.cartridge.rambanks[bank, addr - 0xA000] = OPCODE_BRK
