@@ -29,6 +29,7 @@ class MBC3(BaseMBC):
                 value = 1
             self.rombank_selected = value % self.external_rom_count
         elif 0x4000 <= address < 0x6000:
+            logger.debug("MBC3 bank select: Address: 0x%04x, Value: 0x%02x", address, value)
             if 0x08 <= value <= 0x0C:
                 # RTC register select
                 self.rambank_selected = value
@@ -46,6 +47,7 @@ class MBC3(BaseMBC):
                 if self.rambank_selected < self.external_ram_count:
                     self.rambanks[self.rambank_selected, address - 0xA000] = value
                 elif 0x08 <= self.rambank_selected <= 0x0C:
+                    logger.debug("Set RTC reg 0x%02x to 0x%02x", self.rambank_selected, value)
                     self.rtc.setregister(self.rambank_selected, value)
                 else:
                     logger.error("Invalid RAM bank selected: 0x%0.2x", self.rambank_selected)

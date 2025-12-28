@@ -106,13 +106,13 @@ class RTC:
             t = time.time() - self.timezero
         if register == 0x08:
             # TODO: What happens, when these value are larger than allowed?
-            self.timezero = self.timezero - (t % 60) - value
+            self.timezero = time.time() - (t % 60) - value
         elif register == 0x09:
-            self.timezero = self.timezero - (t // 60 % 60) - value
+            self.timezero = time.time() - (t // 60 % 60) - value
         elif register == 0x0A:
-            self.timezero = self.timezero - (t // 3600 % 24) - value
+            self.timezero = time.time() - (t // 3600 % 24) - value
         elif register == 0x0B:
-            self.timezero = self.timezero - (t // 3600 // 24) - value
+            self.timezero = time.time() - (t // 3600 // 24) - value
         elif register == 0x0C:
             day_high = value & 0b1
             halt = (value & 0b1000000) >> 6
