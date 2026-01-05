@@ -245,7 +245,7 @@ def test_argv_parser(*args, capsys):
         "log_level": "WARNING",
         "record_input": False,
         "rewind": False,
-        "scale": 3,
+        "scale": None,
         "window": "SDL2",
     }.items():
         assert empty[k] == v

@@ -67,7 +67,7 @@ class PyBoyWindowPlugin(PyBoyPlugin):
         if not self.enabled():
             return
 
-        scale = pyboy_argv.get("scale")
+        scale = pyboy_argv.get("scale", 3) or 3
         self.scale = scale
         logger.debug("%s initialization" % self.__class__.__name__)
 

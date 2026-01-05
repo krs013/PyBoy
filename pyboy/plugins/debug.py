@@ -82,14 +82,13 @@ class Debug(PyBoyWindowPlugin):
         if self.sdl2_event_pump and sdl2.SDL_InitSubSystem(sdl2.SDL_INIT_VIDEO) < 0:
             raise PyBoyAssertException(f"SDL_InitSubSystem video failed: {sdl2.SDL_GetError().decode()}")
 
-        # self.scale = 2
         window_pos = 0
 
         self.tile1 = TileViewWindow(
             pyboy,
             mb,
             pyboy_argv,
-            scale=2,
+            scale=pyboy_argv.get("scale", 2) or 2,
             title="Background",
             width=256,
             height=256,
@@ -105,7 +104,7 @@ class Debug(PyBoyWindowPlugin):
             pyboy,
             mb,
             pyboy_argv,
-            scale=2,
+            scale=pyboy_argv.get("scale", 2) or 2,
             title="Window",
             width=256,
             height=256,
@@ -121,7 +120,7 @@ class Debug(PyBoyWindowPlugin):
             pyboy,
             mb,
             pyboy_argv,
-            scale=2,
+            scale=pyboy_argv.get("scale", 2) or 2,
             title="Sprite View",
             width=COLS,
             height=ROWS,
@@ -133,7 +132,7 @@ class Debug(PyBoyWindowPlugin):
             pyboy,
             mb,
             pyboy_argv,
-            scale=3,
+            scale=pyboy_argv.get("scale", 3) or 3,
             title="Sprite Data",
             width=8 * 10,
             height=16 * 4,
@@ -143,7 +142,15 @@ class Debug(PyBoyWindowPlugin):
         window_pos += COLS * self.spriteview.scale
 
         self.memory = MemoryWindow(
-            pyboy, mb, pyboy_argv, scale=1, title="Memory", width=8 * 60, height=16 * 36, pos_x=window_pos, pos_y=0
+            pyboy,
+            mb,
+            pyboy_argv,
+            scale=pyboy_argv.get("scale", 1) or 1,
+            title="Memory",
+            width=8 * 60,
+            height=16 * 36,
+            pos_x=window_pos,
+            pos_y=0
         )
         window_pos += 8 * 60
 
@@ -154,7 +161,7 @@ class Debug(PyBoyWindowPlugin):
             pyboy,
             mb,
             pyboy_argv,
-            scale=3,
+            scale=pyboy_argv.get("scale", 3) or 3,
             title="Tile Data0",
             width=tile_data_width,
             height=tile_data_height,
@@ -167,7 +174,7 @@ class Debug(PyBoyWindowPlugin):
                 pyboy,
                 mb,
                 pyboy_argv,
-                scale=3,
+                scale=pyboy_argv.get("scale", 3) or 3,
                 title="Tile Data1",
                 width=tile_data_width,
                 height=tile_data_height,
